@@ -190,3 +190,60 @@ section {
 footer {
     text-align: center;
 }
+
+/* =========================
+   DJセクション 中央揃え
+========================= */
+
+#dj {
+    text-align: center;
+}
+
+#dj .dj-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+#dj .dj-icon {
+    display: block;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto;
+}
+
+#dj .dj-info,
+#dj .dj-text {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#dj h3 {
+    margin: 0 0 16px;
+    text-align: center;
+}
+
+#dj p {
+    text-align: center;
+    line-height: 1.9;
+}
+
+/* スマートフォン対応 */
+@media screen and (max-width: 768px) {
+    #dj .dj-icon {
+        width: 120px;
+        height: 120px;
+    }
+
+    #dj .dj-profile {
+        gap: 20px;
+    }
+}
