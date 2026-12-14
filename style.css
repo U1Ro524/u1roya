@@ -170,3 +170,23 @@
     object-fit: contain;
   }
 }
+
+/* 全体のテキストを中央揃え */
+body {
+    text-align: center;
+}
+
+/* 見出し・説明文の中央揃え */
+h1, h2, h3, h4, p {
+    text-align: center;
+}
+
+/* 各セクションの中央揃え */
+section {
+    text-align: center;
+}
+
+/* コピーライト */
+footer {
+    text-align: center;
+}
