@@ -47,6 +47,7 @@ contacts.forEach(c=>{const el=document.createElement(c.url?"a":"span");el.textCo
 // 出演予定：日付は YYYY-MM-DD（日本時間）。下の例をコピーして登録してください。
 const djEvents = [
   {title:"岡山スイッチ", date:"2027-01-23", role:"Guest DJ", image:"events/20270123.jpeg", url:"https://twipla.jp/events/743297"},
+  {title:"coming soon", date:"2027-0X-XX", role:"Guest DJ", image:"", url:""},
 ];
 (() => {
  const v=document.querySelector('#eventViewport'), t=document.querySelector('#eventTrack');
