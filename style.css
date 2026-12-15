@@ -247,3 +247,20 @@ footer {
         gap: 20px;
     }
 }
+
+/* DJ schedule */
+#dj .dj-caption{flex:none;width:100%;max-width:680px;margin:0 auto}
+#dj .mix{margin-top:24px}
+.dj-schedule{margin-top:64px;padding-top:48px;border-top:1px solid #ddd}
+.event-toggle{background:transparent;border:1px solid #aaa;border-radius:30px;padding:6px 15px;margin-bottom:16px}
+.event-viewport{overflow-x:auto;min-width:0;scrollbar-width:none;touch-action:pan-x pan-y}
+.event-viewport::-webkit-scrollbar{display:none}
+#eventTrack{display:flex;width:max-content}
+.event-group{display:flex;gap:16px;padding-right:16px;flex:none}
+.event-card{flex:none;width:clamp(150px,24vw,280px);border:0;background:transparent;padding:0;color:inherit}
+.event-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#efeeeb}
+.event-card span{display:block;font-size:13px;margin-top:8px}
+#eventClose{display:block;margin:0 0 12px auto;border:0;background:transparent;font-size:30px}
+#eventArt img{display:block;width:100%;max-height:50vh;object-fit:contain}
+.event-details dt{font-weight:bold;margin-top:12px}.event-details dd{margin:0;overflow-wrap:anywhere}.event-details a{text-decoration:underline}
+#track{animation:none}

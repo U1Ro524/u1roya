@@ -42,3 +42,43 @@ function frame(now){const dt=Math.min(now-(last||now),50);last=now;if(cycle&&!di
 render();updatePause();requestAnimationFrame(frame);let width=viewport.clientWidth;new ResizeObserver(()=>{if(width!==viewport.clientWidth){width=viewport.clientWidth;render()}}).observe(viewport);
 toggle.onclick=()=>{paused=!paused;updatePause()};document.querySelector("#close").onclick=()=>dialog.close();dialog.addEventListener("close",()=>{updatePause();activeButton?.focus({preventScroll:true})});dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 contacts.forEach(c=>{const el=document.createElement(c.url?"a":"span");el.textContent=c.name+(c.url?" ↗":"（準備中）");if(c.url){el.href=c.url;if(!c.url.startsWith("mailto:")){el.target="_blank";el.rel="noopener noreferrer"}}document.querySelector("#links").append(el)});
+
+
+// 出演予定：日付は YYYY-MM-DD（日本時間）。下の例をコピーして登録してください。
+const djEvents = [
+  // {title:"イベント名", date:"2027-02-01", role:"Guest DJ", image:"events/event01.webp", url:"https://example.com/"},
+];
+(() => {
+ const v=document.querySelector('#eventViewport'), t=document.querySelector('#eventTrack');
+ const d=document.querySelector('#eventDetail'), play=document.querySelector('#eventToggle');
+ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const items=djEvents.filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));
+ if(!items.length)return;
+ document.querySelector('#scheduleEmpty').hidden=true;
+ document.querySelector('#scheduleControls').hidden=false;
+ let stopped=reduced.matches, cycle=0, stepSize=0, pos=0, lastTime=0, hold=0, opener=null, touching=false;
+ function open(e,b){
+  opener=b; const img=document.createElement('img');img.src=e.image;img.alt=e.title;
+  document.querySelector('#eventArt').replaceChildren(img);
+  document.querySelector('#eventTitle').textContent=e.title;
+  document.querySelector('#eventDate').textContent=e.date.replaceAll('-','/');
+  document.querySelector('#eventRole').textContent=e.role;
+  const a=document.querySelector('#eventUrl');a.removeAttribute('href');a.textContent='未登録';
+  try{const u=new URL(e.url);if(['https:','http:'].includes(u.protocol)){a.href=u.href;a.textContent=u.href}}catch{}
+  d.showModal();
+ }
+ function group(copy=false){const g=document.createElement('div');g.className='event-group';if(copy)g.setAttribute('aria-hidden','true');
+  const add=()=>items.forEach(e=>{const b=document.createElement('button');b.className='event-card';if(copy)b.tabIndex=-1;const img=document.createElement('img');img.src=e.image;img.alt=e.title;const label=document.createElement('span');label.textContent=e.title+' / '+e.date.replaceAll('-','/');b.append(img,label);b.onclick=()=>open(e,b);g.append(b)});
+  t.append(g);add();while(g.offsetWidth<v.clientWidth+32)add();return g;
+ }
+ function render(){t.replaceChildren();const g=group();group(true);cycle=g.offsetWidth;stepSize=g.firstElementChild.offsetWidth+16;pos=0;v.scrollLeft=0;}
+ function sync(){play.textContent=stopped?'▶ PLAY':'Ⅱ PAUSE';play.setAttribute('aria-pressed',String(stopped));}
+ function move(dir){hold=performance.now()+3000;pos=((v.scrollLeft+dir*stepSize)%cycle+cycle)%cycle;v.scrollLeft=pos;}
+ play.onclick=()=>{stopped=!stopped;sync()};document.querySelector('#eventPrev').onclick=()=>move(-1);document.querySelector('#eventNext').onclick=()=>move(1);
+ v.addEventListener('pointerdown',()=>{touching=true;hold=performance.now()+3000});window.addEventListener('pointerup',()=>{touching=false;hold=performance.now()+3000});window.addEventListener('pointercancel',()=>{touching=false;hold=performance.now()+3000});
+ v.addEventListener('wheel',()=>{hold=performance.now()+3000},{passive:true});
+ document.querySelector('#eventClose').onclick=()=>d.close();d.addEventListener('close',()=>opener?.focus({preventScroll:true}));
+ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+ function tick(now){const dt=Math.min(now-(lastTime||now),50);lastTime=now;if(cycle){if(!stopped&&!touching&&!d.open&&!dialog.open&&!v.matches(':focus-within')&&now>=hold){if(Math.abs(v.scrollLeft-pos)>2)pos=v.scrollLeft;pos=(pos+35*dt/1000)%cycle;v.scrollLeft=pos;}else pos=v.scrollLeft;}requestAnimationFrame(tick)}
+ render();sync();let w=v.clientWidth;new ResizeObserver(()=>{if(w!==v.clientWidth&&v.clientWidth>0){w=v.clientWidth;render()}}).observe(v);requestAnimationFrame(tick);
+})();
